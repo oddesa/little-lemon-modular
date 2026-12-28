@@ -9,6 +9,14 @@ export function validateFirstName(value: string): string | null {
   return null;
 }
 
+// Last name is optional: empty is fine, but if given it must be letters.
+export function validateLastName(value: string): string | null {
+  const name = value.trim();
+  if (name.length === 0) return null;
+  if (!NAME_PATTERN.test(name)) return 'Use letters only';
+  return null;
+}
+
 export function validateEmail(value: string): string | null {
   const email = value.trim();
   if (email.length === 0) return 'Please enter your email';

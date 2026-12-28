@@ -1,15 +1,7 @@
-import { colors, fontSize, radius, spacing } from '@/shared/theme';
-import {
-    KeyboardAvoidingView,
-    Platform,
-    Pressable,
-    StyleSheet,
-    Text,
-    TextInput,
-    View,
-    type TextInputProps,
-} from 'react-native';
+import { KeyboardAvoidingView, Platform, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { colors, fontSize, spacing } from '@/shared/theme';
+import { Button, TextField } from '@/shared/ui';
 import { useOnboardingViewModel } from '../viewmodel/useOnboardingViewModel';
 
 export function OnboardingScreen() {
@@ -30,7 +22,7 @@ export function OnboardingScreen() {
         </View>
 
         <View style={styles.form}>
-          <Field
+          <TextField
             label="First name"
             value={vm.firstName}
             error={vm.firstNameError}
@@ -41,7 +33,7 @@ export function OnboardingScreen() {
             textContentType="givenName"
             returnKeyType="next"
           />
-          <Field
+          <TextField
             label="Email"
             value={vm.email}
             error={vm.emailError}
@@ -57,38 +49,15 @@ export function OnboardingScreen() {
         </View>
 
         <View style={styles.footer}>
-          <Pressable
+          <Button
+            title={vm.isSubmitting ? 'Saving…' : 'Next'}
             onPress={vm.submit}
             disabled={!vm.canSubmit}
-            accessibilityRole="button"
-            accessibilityState={{ disabled: !vm.canSubmit }}
-            style={({ pressed }) => [
-              styles.button,
-              !vm.canSubmit && styles.buttonDisabled,
-              pressed && styles.buttonPressed,
-            ]}
-          >
-            <Text style={styles.buttonText}>{vm.isSubmitting ? 'Saving…' : 'Next'}</Text>
-          </Pressable>
+            style={styles.nextButton}
+          />
         </View>
       </KeyboardAvoidingView>
     </SafeAreaView>
-  );
-}
-
-type FieldProps = TextInputProps & { label: string; error: string | null };
-
-function Field({ label, error, ...inputProps }: FieldProps) {
-  return (
-    <View style={styles.field}>
-      <Text style={styles.label}>{label}</Text>
-      <TextInput
-        style={[styles.input, error ? styles.inputError : null]}
-        accessibilityLabel={label}
-        {...inputProps}
-      />
-      {error ? <Text style={styles.error}>{error}</Text> : null}
-    </View>
   );
 }
 
@@ -100,29 +69,6 @@ const styles = StyleSheet.create({
   hero: { backgroundColor: colors.primary, paddingVertical: spacing.xl, paddingHorizontal: spacing.lg },
   heroText: { fontSize: fontSize.title, color: colors.white, textAlign: 'center' },
   form: { flex: 1, padding: spacing.lg, gap: spacing.lg },
-  field: { gap: spacing.xs },
-  label: { fontSize: fontSize.body, fontWeight: '600', color: colors.text },
-  input: {
-    borderWidth: 1,
-    borderColor: colors.primary,
-    borderRadius: radius.sm,
-    paddingHorizontal: spacing.md,
-    paddingVertical: spacing.md,
-    fontSize: fontSize.body,
-    color: colors.text,
-  },
-  inputError: { borderColor: colors.error },
-  error: { fontSize: fontSize.caption, color: colors.error },
   footer: { padding: spacing.lg, alignItems: 'flex-end' },
-  button: {
-    minWidth: 120,
-    alignItems: 'center',
-    backgroundColor: colors.accent,
-    paddingVertical: spacing.md,
-    paddingHorizontal: spacing.xl,
-    borderRadius: radius.sm,
-  },
-  buttonDisabled: { opacity: 0.4 },
-  buttonPressed: { opacity: 0.8 },
-  buttonText: { fontSize: fontSize.body, fontWeight: '700', color: colors.text },
+  nextButton: { minWidth: 120 },
 });

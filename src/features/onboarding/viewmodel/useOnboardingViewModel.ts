@@ -1,6 +1,6 @@
-import { useState } from 'react';
 import { useSession } from '@/core/session';
-import { validateEmail, validateFirstName } from '../model/validation';
+import { validateEmail, validateFirstName } from '@/shared/validation';
+import { useState } from 'react';
 
 export function useOnboardingViewModel() {
   const { signIn } = useSession();
